@@ -1,14 +1,14 @@
 # Welcome to the Quick Annotator wiki
 Quick Annotator's (QA) Wiki is complete documentation that explains how to use this tool and the reasons behind it. 
 Here is the catalog for QA's wiki page:
-- [Quick Annotator Pages](https://github.com/Rexmiao/QA-documentation/wiki/Quick-Annotator-Pages)
-- [User Guide](https://github.com/Rexmiao/QA-documentation/wiki/User-Guide)
-- [Frequently Asked Questions](https://github.com/Rexmiao/QA-documentation/wiki/Frequently-Asked-Questions)
+- [Quick Annotator Pages](https://github.com/choosehappy/QuickAnnotator/wiki/Quick-Annotator-Pages)
+- [User Guide](https://github.com/choosehappy/QuickAnnotator/wiki/User-Guide)
+- [Frequently Asked Questions](https://github.com/choosehappy/QuickAnnotator/wiki/Frequently-Asked-Questions)
 
 
 ![Project_Page_UI](images/Project_Page_UI.png)
 ## Download
-You can download Quick Annotator from the [Latest Release](https://github.com/Rexmiao/QA-documentation) page
+You can download Quick Annotator from the [Latest Release](https://github.com/choosehappy/QuickAnnotator) page
 
 ## Features
 - Easy “install” (git clone) and uses common libraries (PyTorch, OpenCV)

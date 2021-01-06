@@ -43,7 +43,7 @@ The user could change the port number in the *config.ini* file.
 
 ##### 5. Follow instruction on the page: Make Patches, (Re)train Model 0, Embed Patches, View Embedding
 
-The image below shows, make patches successfully completed, and the next step is *(Re)train Model* which trains for [AutoEncoder](https://github.com/Rexmiao/QA-documentation/wiki/Image-List-Page#retrain-model-0). When the *AutoEncoder* is ready, the user will *Embed Patches* and *View Embedding*, which directs the user to *Embedding Page*.
+The image below shows, make patches successfully completed, and the next step is *(Re)train Model* which trains for [AutoEncoder](https://github.com/choosehappy/QuickAnnotator/wiki/Image-List-Page#retrain-model-0). When the *AutoEncoder* is ready, the user will *Embed Patches* and *View Embedding*, which directs the user to *Embedding Page*.
 
 <div align="center">
     <img src="images/UserManual_Make_Patches.png"/>
@@ -63,14 +63,14 @@ Like the red arrow shows, the user clicks on *Retrain Dl From base* to train a n
 
 As the blue arrow points, the prediction result is *red*, indicating that the prediction layer is not available since there is no model available.
 
-see [Navigation Bar](https://github.com/Rexmiao/QA-documentation/wiki/Annotation-Page#navigation-bar-)
+see [Navigation Bar](https://github.com/choosehappy/QuickAnnotator/wiki/Annotation-Page#navigation-bar-)
 
 <div align="center">
     <img src="images/UserManual_Ready_To_Train.png"/>
 </div>
 
 #### 9. Select a patch from the image, import the deep learning output, and modify based on that.
-See more details [here](https://github.com/Rexmiao/QA-documentation/wiki/Annotation-Page#annotation-window-).
+See more details [here](https://github.com/choosehappy/QuickAnnotator/wiki/Annotation-Page#annotation-window-).
 <div align="center">
     <img src="images/UserManual_Review_Revise_Accept.gif"/>
 </div>
