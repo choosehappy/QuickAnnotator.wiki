@@ -47,6 +47,42 @@ corresponds to small, medium, and large scales tissues.
 
 ## When should the user retrain the autoencoder?
 ---
-The autoencoder(model 0) considers as the starting point of the training process, which affects the overall trained performance. In the *Image List Page*, QA has a function *(Re)train Model 0*. The user would like to update the autoencoder when needed. For example, the user employs QA to finish annotations to 30 image slides and upload another 30 image tiles. The user could update the autoencoder if he/she believes the newly uploaded images are dissmilliar enough.
+The autoencoder(model 0) considers as the starting point of the training process, which affects the overall trained performance. In the *Image List Page*, QA has a function *(Re)train Model 0*. The user would like to update the autoencoder when needed. For example, the user employs QA to finish annotations to 30 image slides and upload another 30 image tiles. The user could update the autoencoder if he/she believes the newly uploaded images are dissimilar enough.
 
 It could be used for troubleshooting by retraining the autoencoder. The autoencoder is designed to be the optimized starting point for deep learning training, but it is still possible (even unlikely) that the autoencoder is not well generated. For example,  when working on a verified dataset, the user uploads many well-delineated annotations, but the prediction suggestion is worse than the expectation. This is probably because autoencoder is not well generated, affecting the training process.
+
+## How to do import existed annotations?
+---
+QA currently does not support importing existed annotations from the user interface. However, QA does provide a python script that imports existed annotation into QA's project. When running this script, the existed annotations will be imported to a QA's server that is currently running with a specified server address. Therefore, some advanced users need to specify the *--server* parameter if they are running multiple Quick Annotator applications simultaneously.
+
+Open *cli* folder and use *import_annotations_cli.py* to import existed annotations to QA's Project. Here is a basic usage tutorial.
+```
+E:\Study\Research\QA\GithubQA\QuickAnnotator\cli>python import_annotations_cli.py --help
+usage: rest_workflow_example_cli.py [-h] [-s SERVER] -n PROJNAME [-p PATCHSIZE]
+                                 [-r STRIDE] [-t TRAINPERCENT] [-b]
+                                 [input_pattern [input_pattern ...]]
+
+Import existing images with annotations into quick annotator. Note: Masks are
+expected to be in a subdirectory called "masks"
+
+positional arguments:
+  input_pattern         Input filename pattern (try: *.png)
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -s SERVER, --server SERVER
+                        host with port, default http://localhost:5555
+  -n PROJNAME, --projname PROJNAME
+                        project to create/add to
+  -p PATCHSIZE, --patchsize PATCHSIZE
+                        Patchsize, default 256
+  -r STRIDE, --stride STRIDE
+                        stride between ROIs, default 256
+  -t TRAINPERCENT, --trainpercent TRAINPERCENT
+                        Percet of ROIs to use for training, default .8
+  -b, --bgremove        Don't create ROI if patch is mostly white
+```
+Note: The *import_annotations_cli.py* imports existed annotations and extracts them into smaller patches (*PATCHSIZE*) ready for training DL models. Thus these patches will be assigned into *training* or *testing* sets according to a percentage, *TRAINPERCENT*.
+
+There is another *rest_workflow_example_cli.py* script in the *cli* folder that is useful if someone wants to e.g., quickly set up a project or test QA. It is similar to the *import_annotations_cli.py* script, however including more workflow e.g., train_AE, train_DL, etc.
+ 
