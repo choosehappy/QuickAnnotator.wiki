@@ -6,7 +6,7 @@ Here is the catalog for QA's wiki page:
 - [Frequently Asked Questions](https://github.com/choosehappy/QuickAnnotator/wiki/Frequently-Asked-Questions)
 
 
-![Project_Page_UI](images/Project_Page_UI.png)
+![Annotation_Page_UI](images/Annotation_Page_LayerSwitch.gif)
 ## Download
 You can download Quick Annotator from the [Latest Release](https://github.com/choosehappy/QuickAnnotator) page
 
