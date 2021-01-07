@@ -21,6 +21,19 @@ You can download Quick Annotator from the [Latest Release](https://github.com/ch
 - Highly modular – allowing easy upgrading
 
 ## Citation
-If you find this software useful, please drop me a line and/or consider citing it:
+---
+Read the related paper on arXiv: [Quick Annotator: an open-source digital pathology based rapid image annotation tool](https://arxiv.org/abs/2101.02183)
 
-"Quick Annotator" Manuscript available [here](https://arxiv.org/ftp/arxiv/papers/2101/2101.02183.pdf)
+PDF file available for [download](https://arxiv.org/ftp/arxiv/papers/2101/2101.02183.pdf)
+
+Please use the below to cite this paper if you find this repository useful or if you use the software shared here in your research.
+```
+  @misc{miao2021quick,
+      title={Quick Annotator: an open-source digital pathology based rapid image annotation tool}, 
+      author={Runtian Miao and Robert Toth and Yu Zhou and Anant Madabhushi and Andrew Janowczyk},
+      year={2021},
+      eprint={2101.02183},
+      archivePrefix={arXiv},
+      primaryClass={eess.IV}
+  }
+```
