@@ -19,3 +19,8 @@ You can download Quick Annotator from the [Latest Release](https://github.com/ch
 - Uses deep learning: suitable for many different types of objects (U-net)
 - Programmatic access to all system components
 - Highly modular – allowing easy upgrading
+
+## Citation
+If you find this software useful, please drop me a line and/or consider citing it:
+
+"Quick Annotator" Manuscript available [here](https://arxiv.org/ftp/arxiv/papers/2101/2101.02183.pdf)
