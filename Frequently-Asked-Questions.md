@@ -86,3 +86,7 @@ Note: The *import_annotations_cli.py* imports existed annotations and extracts t
 
 There is another *rest_workflow_example_cli.py* script in the *cli* folder that is useful if someone wants to e.g., quickly set up a project or test QA. It is similar to the *import_annotations_cli.py* script, however including more workflow e.g., train_AE, train_DL, etc.
  
+## What should the user check when *{server_ip}:{port_number}* keeps giving *HTTPStatus.BAD_REQUEST* error message?
+Recently, some users reported that they could not connect to QA's server by *{server_ip}:{port_number}* (e.g., localhost:5555) and the terminal keeps giving *HTTPStatus.BAD_REQUEST* error messages. If these error messages happen to you, please make sure you are using *HTTP* instead of *HTTPS* protocol.
+Nowadays, many browsers and browser plugins default to *HTTPS*. However, the flask server can only understand *HTTP* and not *HTTPS* since the latter would require setting up certificates and keys, which are out of the scope of basic servers. See [UserManual](https://github.com/choosehappy/QuickAnnotator/wiki/User-Manual#3-open-chrome-go-to) uses *HTTP* instead of *HTTPS*.
+
