@@ -87,9 +87,24 @@ Note: The *import_annotations_cli.py* imports existed annotations and extracts t
 There is another *rest_workflow_example_cli.py* script in the *cli* folder that is useful if someone wants to e.g., quickly set up a project or test QA. It is similar to the *import_annotations_cli.py* script, however including more workflow e.g., train_AE, train_DL, etc.
  
 ## What should the user check when *{server_ip}:{port_number}* keeps giving *HTTPStatus.BAD_REQUEST* error message?
+---
 Recently, some users reported that they could not connect to QA's server by *{server_ip}:{port_number}* (e.g., localhost:5555) and the terminal keeps giving *HTTPStatus.BAD_REQUEST* error messages. If these error messages happen to you, please make sure you are using *HTTP* instead of *HTTPS* protocol.
 Nowadays, many browsers and browser plugins default to *HTTPS*. However, the flask server can only understand *HTTP* and not *HTTPS* since the latter would require setting up certificates and keys, which are out of the scope of basic servers. See [UserManual](https://github.com/choosehappy/QuickAnnotator/wiki/User-Manual#3-open-chrome-go-to) uses *HTTP* instead of *HTTPS*.
 
 ## What annotations are included when the user presses *Retrain DL* to train a classier?
+---
 When the user presses [*Retrain DL*](https://github.com/choosehappy/QuickAnnotator/wiki/Annotation-Page#Retrain_DL), all annotations in the *project* are always used. The user could adjust the training results by setting different [Hyper-Parameter](https://github.com/choosehappy/QuickAnnotator/wiki/Hyper-Parameter) (e.g., *edgeweight*).
+
+## How to Install Docker Desktop?
+---
+The general guides for installing Docker Desktop can be summarized as follows:
+1. Download Docker Desktop @ *https://hub.docker.com/editions/community/docker-ce-desktop-windows/* 
+2. Sign up for Docker Hub @ *https://hub.docker.com/* 
+3. When installing Docker on a Windows machine, the user should check 
+```
+   a. Hyper-V installed and working
+   b. Virtualization enabled in the BIOS
+   c. Hypervisor enabled at Windows startup
+```
+See details for the troubleshoot for the virtualization on a Windows machine [here](https://docs.docker.com/docker-for-windows/troubleshoot/#virtualization). See a video tutorial for installation [here](https://www.youtube.com/watch?v=iJeL2tOFfvM).
 
