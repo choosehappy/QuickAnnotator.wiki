@@ -95,7 +95,7 @@ Nowadays, many browsers and browser plugins default to *HTTPS*. However, the fla
 ---
 When the user presses [*Retrain DL*](https://github.com/choosehappy/QuickAnnotator/wiki/Annotation-Page#Retrain_DL), all annotations in the *project* are always used. The user could adjust the training results by setting different [Hyper-Parameter](https://github.com/choosehappy/QuickAnnotator/wiki/Hyper-Parameter) (e.g., *edgeweight*).
 
-## How to Install Docker Desktop?
+## How to install Docker Desktop?
 ---
 The general guides for installing Docker Desktop can be summarized as follows:
 1. Download Docker Desktop @ *https://hub.docker.com/editions/community/docker-ce-desktop-windows/* 
@@ -108,7 +108,7 @@ The general guides for installing Docker Desktop can be summarized as follows:
 ```
 See details for the troubleshoot for the virtualization on a Windows machine [here](https://docs.docker.com/docker-for-windows/troubleshoot/#virtualization). See a video tutorial for installation [here](https://www.youtube.com/watch?v=iJeL2tOFfvM).
 
-## Docker Container Usage
+## How to manage Docker Containers?
 ---
 This part serves as a supplementary material for the Docker Tutorial in Readme.md file. User should notice the difference between *docker run* and *docker start*:
 1. *Run*: create a new container of an image, and execute the container. You can create N clones of the same image. The command is: *docker run IMAGE_ID* and **not** *docker run CONTAINER_ID*
@@ -118,7 +118,7 @@ We received messages that some user *'loss'* their data after *re-run* the QA im
 
 User could check all images available by `docker images` and list all running containers by `docker ps`. The user could look up an exited container ID by `docker ps -a`.
 
-## Remove dangling images
+## How to remove dangling Docker Images?
 ---
 Most users will user QA's docker image on a server, so it is important to clean unused images because insufficient quota is one of the most common erros. 
 
@@ -133,7 +133,7 @@ User can remove the images by
     docker image prune
 ```
 
-## Singularity Cache
+## How to manage Singularity Cache?
 ---
 To make downloading images for build and pull faster and less redundant, Singularity uses a caching strategy. By default, Singularity will create a set of folders in your *$HOME* directory for docker layers, Cloud library images, and metadata.
 ```
