@@ -86,48 +86,25 @@ Note: The *import_annotations_cli.py* imports existed annotations and extracts t
 
 There is another *rest_workflow_example_cli.py* script in the *cli* folder that is useful if someone wants to e.g., quickly set up a project or test QA. It is similar to the *import_annotations_cli.py* script, however including more workflow e.g., train_AE, train_DL, etc.
  
-## Docker Container Usage
+## What should the user check when *{server_ip}:{port_number}* keeps giving *HTTPStatus.BAD_REQUEST* error message?
 ---
-This part serves as a supplementary material for the Docker Tutorial in Readme.md file. User should notice the difference between *docker run* and *docker start*:
-1. *Run*: create a new container of an image, and execute the container. You can create N clones of the same image. The command is: *docker run IMAGE_ID* and **not** *docker run CONTAINER_ID*
-2. *Start*: Launch a container previously stopped. For example, if you had stopped a database with the command *docker stop CONTAINER_ID*, you can relaunch the same container with the command *docker start CONTAINER_ID*, and the data and settings will be the same.
+Recently, some users reported that they could not connect to QA's server by *{server_ip}:{port_number}* (e.g., localhost:5555) and the terminal keeps giving *HTTPStatus.BAD_REQUEST* error messages. If these error messages happen to you, please make sure you are using *HTTP* instead of *HTTPS* protocol.
+Nowadays, many browsers and browser plugins default to *HTTPS*. However, the flask server can only understand *HTTP* and not *HTTPS* since the latter would require setting up certificates and keys, which are out of the scope of basic servers. See [UserManual](https://github.com/choosehappy/QuickAnnotator/wiki/User-Manual#3-open-chrome-go-to) uses *HTTP* instead of *HTTPS*.
 
-We received messages that some user *'loss'* their data after *re-run* the QA image. This is because they are actually creating another container (copy) of the QA image and assigned different *CONTAINER_ID*.
-
-User could check all images available by `docker images` and list all running containers by `docker ps`. The user could look up an exited container ID by `docker ps -a`.
-
-## Remove dangling images
+## What annotations are included when the user presses *Retrain DL* to train a classier?
 ---
-Most users will user QA's docker image on a server, so it is important to clean unused images because insufficient quota is one of the most common erros. 
+When the user presses [*Retrain DL*](https://github.com/choosehappy/QuickAnnotator/wiki/Annotation-Page#Retrain_DL), all annotations in the *project* are always used. The user could adjust the training results by setting different [Hyper-Parameter](https://github.com/choosehappy/QuickAnnotator/wiki/Hyper-Parameter) (e.g., *edgeweight*).
 
-Docker images consist of multiple layers. Dangling images are layers that have no relationship to any tagged images. They no longer serve a purpose and consume disk space. They can be located by adding the filter flag, *-f* with a value of *dangling=true* to the docker images command. When you’re sure you want to delete them, you can use the docker image prune command:
-
-User can list the images by
-```
-    docker images -f dangling=true
-```
-User can remove the images by
-```
-    docker image prune
-```
-
-## Singularity Cache
+## How to Install Docker Desktop?
 ---
-To make downloading images for build and pull faster and less redundant, Singularity uses a caching strategy. By default, Singularity will create a set of folders in your *$HOME* directory for docker layers, Cloud library images, and metadata.
+The general guides for installing Docker Desktop can be summarized as follows:
+1. Download Docker Desktop @ *https://hub.docker.com/editions/community/docker-ce-desktop-windows/* 
+2. Sign up for Docker Hub @ *https://hub.docker.com/* 
+3. When installing Docker on a Windows machine, the user should check 
 ```
-    $HOME/.singularity/cache/library
-    $HOME/.singularity/cache/oci
-    $HOME/.singularity/cache/oci-tmp
+   a. Hyper-V installed and working
+   b. Virtualization enabled in the BIOS
+   c. Hypervisor enabled at Windows startup
 ```
-One of the most common errors happening during singularity building is *Disk Quota Exceeded*. The user should first check cache with
-```
-    singularity cache list
-```
-It’s worth noting that by running the following command: (with no flags)
-```
-    singularity cache clean
-```
-By default will just clean the blob cache, but if you do:
-```
-    singularity cache clean --all
-``` 
+See details for the troubleshoot for the virtualization on a Windows machine [here](https://docs.docker.com/docker-for-windows/troubleshoot/#virtualization). See a video tutorial for installation [here](https://www.youtube.com/watch?v=iJeL2tOFfvM).
+
