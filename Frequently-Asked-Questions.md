@@ -153,3 +153,4 @@ By default will just clean the blob cache, but if you do:
 ```
     singularity cache clean --all
 ``` 
+It will clean all the cache.
