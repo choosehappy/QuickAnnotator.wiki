@@ -154,3 +154,83 @@ By default will just clean the blob cache, but if you do:
     singularity cache clean --all
 ``` 
 It will clean all the cache.
+
+## How to use *GDC Data Transfer Tool*?
+---
+TCGA is a very useful dataset for studying digital pathology. In order to download WSI slides from TCGA data portal, we recommend users to use *GDC Data Transfer Tool*. The download link could be found [here](https://gdc.cancer.gov/access-data/gdc-data-transfer-tool).
+Here is the basic usage tutorial:
+```
+PS C:\Users\Rexy> gdc-client download -h
+usage: gdc-client.exe download [-h] [--debug] [--log-file LOG_FILE]
+                               [--color_off] [-t TOKEN_FILE] [-d DIR]
+                               [-s server] [--no-segment-md5sums]
+                               [--no-file-md5sum] [-n N_PROCESSES]
+                               [--http-chunk-size HTTP_CHUNK_SIZE]
+                               [--save-interval SAVE_INTERVAL] [-k]
+                               [--no-related-files] [--no-annotations]
+                               [--no-auto-retry] [--retry-amount RETRY_AMOUNT]
+                               [--wait-time WAIT_TIME] [--latest]
+                               [--config FILE] [-m MANIFEST]
+                               [file_id [file_id ...]]
+
+positional arguments:
+  file_id               The GDC UUID of the file(s) to download
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --debug               Enable debug logging. If a failure occurs, the program
+                        will stop.
+  --log-file LOG_FILE   Save logs to file. Amount logged affected by --debug
+  --color_off           Disable colored output
+  -t TOKEN_FILE, --token-file TOKEN_FILE
+                        GDC API auth token file
+  -d DIR, --dir DIR     Directory to download files to. Defaults to current
+                        directory
+  -s server, --server server
+                        The TCP server address server[:port]
+  --no-segment-md5sums  Do not calculate inbound segment md5sums and/or do not
+                        verify md5sums on restart
+  --no-file-md5sum      Do not verify file md5sum after download
+  -n N_PROCESSES, --n-processes N_PROCESSES
+                        Number of client connections.
+  --http-chunk-size HTTP_CHUNK_SIZE, -c HTTP_CHUNK_SIZE
+                        Size in bytes of standard HTTP block size.
+  --save-interval SAVE_INTERVAL
+                        The number of chunks after which to flush state file.
+                        A lower save interval will result in more frequent
+                        printout but lower performance.
+  -k, --no-verify       Perform insecure SSL connection and transfer
+  --no-related-files    Do not download related files.
+  --no-annotations      Do not download annotations.
+  --no-auto-retry       Ask before retrying to download a file
+  --retry-amount RETRY_AMOUNT
+                        Number of times to retry a download
+  --wait-time WAIT_TIME
+                        Amount of seconds to wait before retrying
+  --latest              Download latest version of a file if it exists
+  --config FILE         Path to INI-type config file
+  -m MANIFEST, --manifest MANIFEST
+                        GDC download manifest file
+```
+*Note:* The gdc-client folder should be added to the *PATH* for *Environment Variable*.
+Then the user could download the WSi slides from command line. There are two approaches in general:
+- The user could initiate the download using the GDC Data Transfer Tool by supplying the -m or --manifest option with a manifest file:
+```
+    gdc-client download -m  /Users/JohnDoe/Downloads/gdc_manifest_6746fe840d924cf623b4634b5ec6c630bd4c06b5.txt
+```
+- The user could use GDC Data Transfer Tool also to download one or more individual files using UUID(s) instead of a manifest file:
+```
+    gdc-client download e5976406-473a-4fbd-8c97-e95187cdc1bd fb3e261b-92ac-4027-b4d9-eb971a92a4c3
+```
+Usually the user wants to set the *-d DIR* option when downloading to set the the downloading directory.
+
+Here are some test UUID for user to try.
+```
+42839ef5-37cc-468b-94a2-93e69a974f1d
+544845fb-680d-45e5-996e-72f6b784dc66
+e390e2b2-06de-452c-b8d3-431d4ce6b7f8
+c2dc25aa-1fa8-40a3-bf16-e9b12ae942c3
+d86dfeff-4bac-4a06-8966-96b4139f3860
+```
+
+The user could download TCGA-COAD WSI slides @ https://portal.gdc.cancer.gov/projects/TCGA-COAD. Note: we recommend users to start with diagnostics slides for better training purposes.
