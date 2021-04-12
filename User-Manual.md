@@ -26,6 +26,8 @@ optional arguments:
                         useful for TMAs
 ```
 
+Note: We provide a small divided colon tubules dataset, which could be downloaded by <a href="SampleImages/TubuleSample.zip" download>Tubule Samples</a>.
+
 ##### 2. Open terminal, go to QA's directory
 ```
 cd quick_annotator
