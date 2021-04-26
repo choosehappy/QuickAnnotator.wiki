@@ -234,3 +234,7 @@ d86dfeff-4bac-4a06-8966-96b4139f3860
 ```
 
 The user could download TCGA-COAD WSI slides @ https://portal.gdc.cancer.gov/projects/TCGA-COAD. Note: we recommend users to start with diagnostics slides for better training purposes.
+
+## Is QA limited to H&E’s or can any it be used for other stain types? E.g. DAB or fluorescent.
+---
+Although our experiments focused on H&E, given the deep learning-based backend, QA is agnostic to stain type and can thus be used with any type of digital pathology image. That said, there might be minor changes in configuration to the set-up that might be required, for instance in terms of data augmentation parameters.
