@@ -16,8 +16,9 @@ The *Navigation Bar* consists of function buttons, layer switches, and status in
 There are two options for *Retrain DL*: *From base* is to apply the annotation dataset on the autoencoder (model 0); *From the last* is to apply
 the annotation dataset on the last previous model, which can be used when the previous model gives satisfied prediction already.
 
-- *Download*: the user can export *Trained DL*, *DL Result Image*, and *Human Annotation Image*. *Train DL* is the download link for the latest trained model
-(path file). *DL Result Image* is to download the binary prediction mask on the image, where white areas represent regions of interest. *Human Annotation Image* is to download the annotation mask of the current image.
+- *Download*: the user can export *Trained DL*, *DL Result Image*, *Human Annotation Image*, and *Annotation Statistics*. *Train DL* is the download link for the latest trained model
+(path file). *DL Result Image* is to download the binary prediction mask on the image, where white areas represent regions of interest. *Human Annotation Image* is to download the annotation mask of the current image. *Annotation Statistics* is to download the statistical results of the image annotation data. Note: the column header of the results match with the label in the database file. 
+
 - *Previous image*, *Next image*: a user could go to the previous/next image in the image list without exiting the page.
 ##### layer switches <a name="layer_switches"></a>:
 Users can use these layer switches to decide what to look at on the annotation page. All switches have related short cut keys.
