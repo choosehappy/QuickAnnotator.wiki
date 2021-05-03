@@ -237,4 +237,4 @@ The user could download TCGA-COAD WSI slides @ https://portal.gdc.cancer.gov/pro
 
 ## Is QA limited to H&E’s or can any it be used for other stain types? E.g. DAB or fluorescent.
 ---
-Although our experiments focused on H&E, given the deep learning-based backend, QA is agnostic to stain type and can thus be used with any type of digital pathology image. That said, there might be minor changes in configuration to the set-up that might be required, for instance in terms of data augmentation parameters.
+Although our experiments focused on H&E, given the deep learning-based backend, QA is agnostic to stain type and can thus be used with any type of digital pathology image. That said no significant changes need to be applied on the config file except *edgeweight* when changing stain type. Generally speaking, higher *edgeweight* should be applied when the image slide is blurred. From our experiments, the *edgeweight* of DAB image is 5 higher than that of H&E images.
