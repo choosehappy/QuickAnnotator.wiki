@@ -237,4 +237,15 @@ The user could download TCGA-COAD WSI slides @ https://portal.gdc.cancer.gov/pro
 
 ## Is QA limited to H&E’s or can any it be used for other stain types? E.g. DAB or fluorescent.
 ---
-Although our experiments focused on H&E, given the deep learning-based backend, QA is agnostic to stain type and can thus be used with any type of digital pathology image. That said no significant changes need to be applied on the config file except *edgeweight* when changing stain type. Generally speaking, higher *edgeweight* should be applied when the image slide is blurred. From our experiments, the *edgeweight* of DAB image is 5 higher than that of H&E images.
+Although our experiments focused on H&E, given the deep learning-based backend, QA is fundamentally agnostic to stain type and can thus be used with any type of image, including non-digital pathology images.  
+
+That said, there are a few places which can likely be more optimally configured for non-H&E images. In particular, one should examine the real-time training augmentations of both the auto-encoder and the transfer-learning components, available here respectively:
+
+https://github.com/choosehappy/QuickAnnotator/blob/16b1a8faae818f250c65974ea510438d40e63019/train_ae.py#L165
+
+https://github.com/choosehappy/QuickAnnotator/blob/16b1a8faae818f250c65974ea510438d40e63019/train_model.py#L200
+
+
+When transitioning between different stain types, appropriate levels of HueSaturationValue should be selected such that the augmented images appear sufficiently “reasonable” to be a good example of an image from the cohort. I.e., Augmented images should 'look similar' to the desired target images. Intuitively, this implies that if your cohort doesn't have the color green present, then training-time augmentation should not be geared to create green exemplars for training. 
+
+Similarly, if employing QA on fluorenes images, tuning of the brightness, contrast, and gamma parameters are also likely needed, under the same guise that augmented training images should reasonably appear similar to that of test images.
