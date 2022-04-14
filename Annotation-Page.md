@@ -51,7 +51,7 @@ It shows *project name*, *Image name*, and *Image size*. The *crop size* can adj
 The user can toggle the *information Window* in the [*layer switches*](#layer_switches). When the user closes the *Information Window* with the *X*, it will appear on the [*layer switches*](#layer_switches).
 #### Annotation Window <a name="Annotation_Window"></a>
 ---
-*Annotation Window* (green rectangle) is where the user makes annotation by adaptively utilizing various annotation tools provided by QA. First, the user selects a square region loaded into the high magnification *Annotation Window*. The user then annotates positive regions in turquoise and non-target areas in fuchsia using common image markup tools. 
+*Annotation Window* (green rectangle) is where the user makes annotation by adaptively utilizing various annotation tools provided by QA. First, the user selects a square region loaded into the high magnification *Annotation Window*. The user then annotates positive regions in turquoise and non-target areas in fuchsia using common image markup tools. Training and Testing annotations are outlined with yellow and green color border respectively.
 
 After annotating at least 2 patches (1 *Training* and 1 *Testing*), the user can train a DL classifier to generate annotation suggestions in the white overlay. The user may then import the classifier’s suggestions into the annotation window and edit, if needed, before accepting. See demos for these processes [here](#import_annotations).
 
