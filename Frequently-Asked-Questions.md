@@ -249,3 +249,28 @@ https://github.com/choosehappy/QuickAnnotator/blob/16b1a8faae818f250c65974ea5104
 When transitioning between different stain types, appropriate levels of HueSaturationValue should be selected such that the augmented images appear sufficiently “reasonable” to be a good example of an image from the cohort. I.e., Augmented images should 'look similar' to the desired target images. Intuitively, this implies that if your cohort doesn't have the color green present, then training-time augmentation should not be geared to create green exemplars for training. 
 
 Similarly, if employing QA on fluorenes images, tuning of the brightness, contrast, and gamma parameters are also likely needed, under the same guise that augmented training images should reasonably appear similar to that of test images.
+
+## Can I import the existing deep learning model (U-net) without training/re-training the baseline model?.
+---
+Instructions:
+1. Change the QA_db.py
+```
+iteration = db.Column(db.Integer,default=1)
+``` 
+Set the default iteration value from -1 to 1
+
+2. Open a command terminal and from the QA directory, start QA
+```
+python QA.py
+```
+3. Create a project and import images
+4. Put the pre-trained deep learning model in the model folder within the created project
+Example:
+```
+QuickAnnotator/projects/{project_name}/models/1/
+```
+Note : The pre_trained model should be renamed as best_model.pth
+
+5. Get the prediction and revise the prediction result
+Note : if you want to retrain the pre-trained model with the revised result, you need to
+adjust the U-net parameters of the QA according to your network setting
