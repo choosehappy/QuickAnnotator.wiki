@@ -272,5 +272,8 @@ QuickAnnotator/projects/{project_name}/models/1/
 Note : The pre_trained model should be renamed as best_model.pth
 
 5. Get the prediction and revise the prediction result
+<div align="center">
+    <img src="images/Import_Trained_Model.png"/>
+</div>
 Note : if you want to retrain the pre-trained model with the revised result, you need to
 adjust the U-net parameters of the QA according to your network setting
